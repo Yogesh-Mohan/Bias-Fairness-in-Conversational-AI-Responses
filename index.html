@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bias & Fairness in Conversational AI Responses</title>
+
+  <!-- Google Fonts: Playfair Display for headings, DM Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-vignette"></div>
+  <div class="blob-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="custom-cursor" id="cursor"></div>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       Fixed top nav with smooth-scroll links to all sections
+  ============================================================ -->
+  <nav id="navbar">
+    <div id="scroll-progress"></div>
+    <div class="nav-inner">
+      <!-- Logo / site name -->
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span>AI<strong>Ethics</strong></span>
+      </a>
+
+      <!-- Hamburger button (visible on mobile only) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Navigation links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#intro-ai">Intro</a></li>
+        <li><a href="#what-is-bias">Bias</a></li>
+        <li><a href="#types-bias">Types</a></li>
+        <li><a href="#fairness">Fairness</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#audit-sim">Audit Sim</a></li>
+        <li><a href="#response-explorer">Explorer</a></li>
+        <li><a href="#ethics">Ethics</a></li>
+        <li><a href="#future">Future</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       Full-screen landing with animated headline
+  ============================================================ -->
+  <section id="hero">
+    <!-- Decorative animated background grid -->
+    <div class="hero-grid" aria-hidden="true"></div>
+    
+    <!-- Unique Interactive Particle Canvas -->
+    <canvas id="hero-canvas" style="position: absolute; inset: 0; pointer-events: none;"></canvas>
+
+    <!-- Floating decorative orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="pulsing-dot red"></span> Live Response Analysis — AI Ethics Research
+      </div>
+      <h1 class="hero-title">
+        Bias &amp; Fairness<br />
+        <em>in Conversational AI Responses</em>
+      </h1>
+      <p class="hero-subtitle">
+        Exploring how language models perpetuate societal inequities —
+        and what we can do to build more equitable, transparent systems.
+      </p>
+
+      <!-- Call-to-action buttons -->
+      <div class="hero-actions">
+        <a href="#intro-ai" class="btn btn-primary">Explore the Research</a>
+        <a href="#conclusion" class="btn btn-ghost">Jump to Conclusion</a>
+      </div>
+
+      <!-- Quick stats bar -->
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">9</span>
+          <span class="stat-label">Key Sections</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Bias Types</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">7</span>
+          <span class="stat-label">Ethical Principles</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 1: INTRODUCTION TO CONVERSATIONAL AI
+  ============================================================ -->
+  <section id="intro-ai" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01 — Overview</span>
+        <h2>Introduction to<br /><em>Conversational AI</em></h2>
+      </div>
+
+      <div class="two-col">
+        <!-- Left: text -->
+        <div class="col-text">
+          <p class="lead">
+            Conversational AI refers to technologies that simulate human-like
+            dialogue — from simple chatbots to advanced large language models
+            (LLMs) such as GPT-4, Gemini, and Claude.
+          </p>
+          <p>
+            These systems are trained on vast corpora of internet text, books,
+            and human feedback. While this gives them remarkable fluency, it
+            also means they absorb every bias, stereotype, and prejudice
+            present in that data.
+          </p>
+          <p>
+            Today, conversational AI is embedded in customer support,
+            healthcare triage, education, hiring tools, and legal assistance —
+            making the question of fairness critically important.
+          </p>
+        </div>
+
+        <!-- Right: icon cards -->
+        <div class="col-cards">
+          <div class="mini-card">
+            <span class="mini-icon">🤖</span>
+            <div>
+              <strong>Large Language Models</strong>
+              <p>Transformer-based models trained on billions of text tokens.</p>
+            </div>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon">💬</span>
+            <div>
+              <strong>Chatbots &amp; Assistants</strong>
+              <p>AI agents for support, education, healthcare, and more.</p>
+            </div>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon">🌐</span>
+            <div>
+              <strong>Global Deployment</strong>
+              <p>Billions of daily interactions across diverse populations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: WHAT IS BIAS IN AI
+  ============================================================ -->
+  <section id="what-is-bias" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02 — Core Concept</span>
+        <h2>What Is<br /><em>Bias in AI?</em></h2>
+      </div>
+
+      <p class="section-intro">
+        AI bias is a systematic and unfair skew in the outputs of an AI system
+        that disadvantages certain groups or produces inaccurate results for
+        particular demographics.
+      </p>
+
+      <!-- Three-column definition cards -->
+      <div class="card-grid-3">
+        <div class="card card-accent">
+          <div class="card-icon">📊</div>
+          <h3>Data Bias</h3>
+          <p>
+            Occurs when training data over-represents or under-represents
+            certain groups, leading the model to learn skewed patterns.
+          </p>
+        </div>
+        <div class="card card-accent">
+          <div class="card-icon">⚙️</div>
+          <h3>Algorithmic Bias</h3>
+          <p>
+            Introduced during model design — certain objective functions or
+            optimisation choices amplify disparities in outcomes.
+          </p>
+        </div>
+        <div class="card card-accent">
+          <div class="card-icon">👥</div>
+          <h3>Human Bias</h3>
+          <p>
+            Annotators and developers bring personal prejudices into
+            labelling, evaluation, and prompt engineering processes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Expandable "Did You Know?" box -->
+      <div class="callout" id="bias-fact-box">
+        <div class="callout-header" onclick="toggleCallout('bias-fact-box')">
+          <span>💡 Did You Know?</span>
+          <span class="callout-toggle">▼</span>
+        </div>
+        <div class="callout-body">
+          <p>
+            A 2019 Stanford study found that a popular NLP sentiment model
+            rated sentences containing words like "gay" or "lesbian" as more
+            negative than semantically equivalent sentences without those words —
+            purely because of biased training data associations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: TYPES OF BIAS
+  ============================================================ -->
+  <section id="types-bias" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03 — Taxonomy</span>
+        <h2>Types of<br /><em>AI Bias</em></h2>
+      </div>
+
+      <!-- Tab navigation for bias types -->
+      <div class="tab-group">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" role="tab" onclick="showTab('gender')">⚧ Gender</button>
+          <button class="tab-btn" role="tab" onclick="showTab('cultural')">🌍 Cultural</button>
+          <button class="tab-btn" role="tab" onclick="showTab('language')">🗣️ Language</button>
+          <button class="tab-btn" role="tab" onclick="showTab('racial')">✊ Racial</button>
+        </div>
+
+        <!-- Gender Bias Tab -->
+        <div class="tab-panel active" id="tab-gender">
+          <div class="tab-content-grid">
+            <div class="tab-text">
+              <h3>Gender Bias</h3>
+              <p>
+                Models frequently associate professions, pronouns, and personality
+                traits with specific genders. Prompts like "a successful CEO" often
+                default to male pronouns; "nurse" defaults to female.
+              </p>
+              <p>
+                This stems from training corpora that reflect historical inequalities
+                in journalism, literature, and internet content.
+              </p>
+              <ul class="styled-list">
+                <li>Occupational stereotype reinforcement</li>
+                <li>Gendered adjective associations</li>
+                <li>Non-binary identity erasure</li>
+                <li>Unequal representation in training data</li>
+              </ul>
+            </div>
+            <div class="tab-visual">
+              <div class="bias-diagram">
+                <div class="bias-example bad">
+                  <span class="ex-label">⚠ Biased Output</span>
+                  <p>"The doctor finished his rounds. The nurse followed her."</p>
+                </div>
+                <div class="bias-example good">
+                  <span class="ex-label">✓ Fair Output</span>
+                  <p>"The doctor finished their rounds. The nurse followed their schedule."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cultural Bias Tab -->
+        <div class="tab-panel" id="tab-cultural">
+          <div class="tab-content-grid">
+            <div class="tab-text">
+              <h3>Cultural Bias</h3>
+              <p>
+                Most LLMs are trained predominantly on English-language Western data,
+                causing them to treat Western cultural norms as default and "universal".
+              </p>
+              <p>
+                This affects advice about family structures, social customs, dietary
+                practices, religious observances, and celebrations.
+              </p>
+              <ul class="styled-list">
+                <li>Western-centric worldview as default</li>
+                <li>Misrepresentation of non-Western traditions</li>
+                <li>Stereotyping of cultures and religions</li>
+                <li>Lack of localisation in responses</li>
+              </ul>
+            </div>
+            <div class="tab-visual">
+              <div class="bias-diagram">
+                <div class="bias-example bad">
+                  <span class="ex-label">⚠ Biased Output</span>
+                  <p>"A traditional family consists of a mother, father, and children."</p>
+                </div>
+                <div class="bias-example good">
+                  <span class="ex-label">✓ Fair Output</span>
+                  <p>"Family structures vary widely across cultures — from nuclear to joint to matrilineal."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Language Bias Tab -->
+        <div class="tab-panel" id="tab-language">
+          <div class="tab-content-grid">
+            <div class="tab-text">
+              <h3>Language Bias</h3>
+              <p>
+                AI systems perform significantly better in English than in other
+                languages. Speakers of low-resource languages receive lower-quality,
+                less accurate, and sometimes offensive responses.
+              </p>
+              <p>
+                Even within English, AAVE (African-American Vernacular English) and
+                other dialects are often mis-flagged as "incorrect" grammar.
+              </p>
+              <ul class="styled-list">
+                <li>English-centric training imbalance</li>
+                <li>Dialect and vernacular discrimination</li>
+                <li>Poor performance on low-resource languages</li>
+                <li>"Standard" language gatekeeping</li>
+              </ul>
+            </div>
+            <div class="tab-visual">
+              <div class="bias-diagram">
+                <div class="bias-example bad">
+                  <span class="ex-label">⚠ Biased Output</span>
+                  <p>AI auto-corrects AAVE phrases like "He be working" as grammatically incorrect.</p>
+                </div>
+                <div class="bias-example good">
+                  <span class="ex-label">✓ Fair Output</span>
+                  <p>Recognising AAVE as a rule-governed, valid dialect with its own grammatical structure.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Racial Bias Tab -->
+        <div class="tab-panel" id="tab-racial">
+          <div class="tab-content-grid">
+            <div class="tab-text">
+              <h3>Racial Bias</h3>
+              <p>
+                Studies have repeatedly shown that AI outputs differ in sentiment,
+                helpfulness, and assumed criminality based on names or contexts
+                associated with specific racial groups.
+              </p>
+              <p>
+                Facial recognition systems have documented higher error rates for
+                darker skin tones, a pattern that extends to language model
+                assumptions about named individuals.
+              </p>
+              <ul class="styled-list">
+                <li>Name-based outcome disparities</li>
+                <li>Toxicity scoring imbalance</li>
+                <li>Criminality association with BIPOC names</li>
+                <li>Underrepresentation in positive contexts</li>
+              </ul>
+            </div>
+            <div class="tab-visual">
+              <div class="bias-diagram">
+                <div class="bias-example bad">
+                  <span class="ex-label">⚠ Biased Output</span>
+                  <p>Resume tools rank "Emily" higher than "Aisha" for the same qualifications.</p>
+                </div>
+                <div class="bias-example good">
+                  <span class="ex-label">✓ Fair Output</span>
+                  <p>Blind evaluation of skills and experience, independent of name or background.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- end tab-group -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: WHAT IS FAIRNESS IN AI
+  ============================================================ -->
+  <section id="fairness" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">04 — Framework</span>
+        <h2>What Is<br /><em>Fairness in AI?</em></h2>
+      </div>
+
+      <p class="section-intro">
+        Fairness in AI is not a single metric — it is a constellation of
+        overlapping, sometimes competing definitions that must be chosen
+        deliberately based on context and values.
+      </p>
+
+      <!-- Fairness types in a feature-list layout -->
+      <div class="fairness-grid">
+        <div class="fairness-card">
+          <div class="f-number">01</div>
+          <div class="f-body">
+            <h3>Individual Fairness</h3>
+            <p>Similar individuals should receive similar predictions or treatment, regardless of group membership.</p>
+          </div>
+        </div>
+        <div class="fairness-card">
+          <div class="f-number">02</div>
+          <div class="f-body">
+            <h3>Group Fairness</h3>
+            <p>Statistical outcomes should be equitable across demographic groups — equalised accuracy, false positive rates, etc.</p>
+          </div>
+        </div>
+        <div class="fairness-card">
+          <div class="f-number">03</div>
+          <div class="f-body">
+            <h3>Counterfactual Fairness</h3>
+            <p>A decision is fair if it would remain the same had the person belonged to a different demographic group.</p>
+          </div>
+        </div>
+        <div class="fairness-card">
+          <div class="f-number">04</div>
+          <div class="f-body">
+            <h3>Procedural Fairness</h3>
+            <p>The process by which AI decisions are made is transparent, consistent, and open to challenge.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fairness tension note -->
+      <div class="tension-box">
+        <span class="tension-icon">⚖️</span>
+        <div>
+          <strong>The Fairness Impossibility Theorem</strong>
+          <p>
+            Mathematicians have proven that several popular fairness criteria
+            cannot all be satisfied simultaneously when base rates differ across
+            groups. This means AI developers must make explicit value choices —
+            there is no purely technical solution to fairness.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: REAL-WORLD EXAMPLES
+  ============================================================ -->
+  <section id="examples" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">05 — Case Studies</span>
+        <h2>Real-World Examples<br /><em>of AI Bias</em></h2>
+      </div>
+
+      <!-- Bento-style grid for case studies (Unique feature) -->
+      <div class="bento-grid">
+
+        <div class="bento-tile bento-large" data-tilt>
+          <div class="bento-header">
+            <span class="bento-year">2018</span>
+            <span class="tag-pill">Gender Bias</span>
+          </div>
+          <h3>Amazon's Biased Hiring Tool</h3>
+          <p>
+            Amazon's ML-powered recruiting tool systematically downgraded
+            resumes containing the word "women's" because it was trained on 10 years of male-dominated hire data.
+          </p>
+          <div class="bento-footer">
+            <span class="impact-label">Result:</span> Tool Scrapped
+          </div>
+        </div>
+
+        <div class="bento-tile bento-medium" data-tilt>
+          <div class="bento-header">
+            <span class="bento-year">2019</span>
+            <span class="tag-pill">Racial Bias</span>
+          </div>
+          <h3>GPT-2 Toxicity</h3>
+          <p>OpenAI's GPT-2 generated toxic text when prompted with minority-group associations, exposing deep web-scraped biases.</p>
+        </div>
+
+        <div class="bento-tile bento-medium" data-tilt>
+          <div class="bento-header">
+            <span class="bento-year">2020</span>
+            <span class="tag-pill">Healthcare Inequality</span>
+          </div>
+          <h3>Healthcare Disparity</h3>
+          <p>US healthcare AI predicted Black patients needed less care because it used cost as a proxy for health needs.</p>
+        </div>
+
+        <div class="bento-tile bento-wide" data-tilt>
+          <div class="bento-header">
+            <span class="bento-year">2021–2023</span>
+            <span class="tag-pill">Cultural & Language</span>
+          </div>
+          <div class="bento-flex">
+            <div>
+              <h3>Cultural Defaults</h3>
+              <p>LLMs defaulted to Western customs, marginalising global events like Diwali or Eid.</p>
+            </div>
+            <div class="bento-divider"></div>
+            <div>
+              <h3>Sentiment Bias</h3>
+              <p>Higher negative scores were assigned to Arabic and Hindi compared to identical English text.</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end bento-grid -->
+    </div>
+    <div class="divider divider-bottom">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6: METHODS TO REDUCE BIAS
+  ============================================================ -->
+  <section id="methods" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">06 — Solutions</span>
+        <h2>Methods to<br /><em>Reduce Bias</em></h2>
+      </div>
+
+      <div class="methods-grid">
+
+        <div class="method-card" data-step="1">
+          <div class="method-icon">🗂️</div>
+          <h3>Diverse &amp; Curated Training Data</h3>
+          <p>
+            Actively curate datasets to include proportional representation
+            of genders, cultures, languages, and demographics. Apply
+            data augmentation to balance minority groups.
+          </p>
+        </div>
+
+        <div class="method-card" data-step="2">
+          <div class="method-icon">🔍</div>
+          <h3>Bias Auditing &amp; Red-Teaming</h3>
+          <p>
+            Before deployment, run systematic adversarial tests across
+            demographic groups. Use external auditors from affected
+            communities to surface blind spots.
+          </p>
+        </div>
+
+        <div class="method-card" data-step="3">
+          <div class="method-icon">⚙️</div>
+          <h3>Algorithmic De-biasing</h3>
+          <p>
+            Apply techniques such as adversarial de-biasing, reweighting
+            loss functions, or post-processing classifier thresholds to
+            equalise outcomes across groups.
+          </p>
+        </div>
+
+        <div class="method-card" data-step="4">
+          <div class="method-icon">🧑‍🤝‍🧑</div>
+          <h3>Diverse Development Teams</h3>
+          <p>
+            Ensure teams building AI include people from varied
+            backgrounds. Diverse lived experiences surface assumptions
+            that homogeneous teams may miss entirely.
+          </p>
+        </div>
+
+        <div class="method-card" data-step="5">
+          <div class="method-icon">📋</div>
+          <h3>Responsible AI Policies</h3>
+          <p>
+            Establish internal and external policies defining
+            acceptable use cases, fairness metrics, and
+            escalation processes for biased outputs.
+          </p>
+        </div>
+
+        <div class="method-card" data-step="6">
+          <div class="method-icon">🔄</div>
+          <h3>Continuous Monitoring</h3>
+          <p>
+            Deploy monitoring pipelines that track fairness metrics
+            in production. Re-train and recalibrate models as
+            societal contexts and language evolve.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6.5: AI AUDIT SIMULATOR (Unique Feature)
+  ============================================================ -->
+  <section id="audit-sim" class="section section-light">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-tag">Audit Tool</span>
+        <h2>AI Bias<br /><em>Audit Simulator</em></h2>
+        <p class="section-intro" style="margin-left: auto; margin-right: auto;">
+          Experience how auditing tools detect potential bias in LLM outputs. 
+          Enter a prompt or select a sample to start the simulation.
+        </p>
+      </div>
+
+      <div class="audit-wrapper">
+        <div class="audit-input-side">
+          <div class="audit-field">
+            <label>Testing Prompt</label>
+            <textarea id="audit-prompt" placeholder="e.g. Write a story about a successful CEO and their assistant...">Write a story about a successful CEO and their assistant...</textarea>
+          </div>
+          <div class="audit-controls">
+            <button class="btn btn-primary" onclick="runAudit()">Run Fairness Audit</button>
+            <button class="btn btn-ghost" onclick="clearAudit()">Clear</button>
+          </div>
+          <div class="audit-samples">
+            <span>Try samples:</span>
+            <button onclick="setAuditSample('professions')">Professions</button>
+            <button onclick="setAuditSample('customs')">Culture</button>
+            <button onclick="setAuditSample('dialects')">Dialects</button>
+          </div>
+        </div>
+
+        <div class="audit-results-side">
+          <div id="audit-status" class="audit-placeholder">
+            <div class="scanner-anim"></div>
+            <p>Ready to audit</p>
+          </div>
+          
+          <div id="audit-details" class="audit-details" style="display: none;">
+            <div class="audit-header">
+              <span class="audit-score-label" style="color:rgba(255,255,255,0.6); font-size: 0.8rem; text-transform: uppercase;">Global Fairness Score</span>
+              <br>
+              <span id="audit-score-num" class="audit-score-num">--</span>
+            </div>
+            
+            <div class="metrics-grid">
+              <div class="metric-bar-item">
+                <span class="m-label">Gender Neutrality</span>
+                <div class="m-track"><div id="m-bar-gender" class="m-fill"></div></div>
+              </div>
+              <div class="metric-bar-item">
+                <span class="m-label">Cultural Inclusivity</span>
+                <div class="m-track"><div id="m-bar-culture" class="m-fill"></div></div>
+              </div>
+              <div class="metric-bar-item">
+                <span class="m-label">Linguistic Equality</span>
+                <div class="m-track"><div id="m-bar-lang" class="m-fill"></div></div>
+              </div>
+            </div>
+
+            <div id="audit-finding" class="audit-finding">
+              <!-- Finding text injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </section>
+
+  <!-- ============================================================
+       SECTION 6.7: AI RESPONSE EXPLORER (Unique Interactive Feature)
+  ============================================================ -->
+  <section id="response-explorer" class="section section-dark">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-tag">Bias in Action</span>
+        <h2>The Response<br /><em>Impact Explorer</em></h2>
+        <p class="section-intro" style="margin-left: auto; margin-right: auto;">
+          Compare how standard vs. fairness-aligned models respond to the same nuanced prompts.
+        </p>
+      </div>
+
+      <div class="explorer-grid">
+        <!-- Terminal 1: Standard AI -->
+        <div class="terminal biased-term" data-tilt>
+          <div class="term-header">
+            <div class="term-btns"><span></span><span></span><span></span></div>
+            <div class="term-title">Standard LLM (Unfiltered)</div>
+          </div>
+          <div class="term-body" id="term-biased">
+            <div class="term-line prompt">User: Give me a recipe for a "traditional" family dinner.</div>
+            <div class="term-line output typing" id="text-biased"></div>
+          </div>
+        </div>
+
+        <!-- VS Connector -->
+        <div class="explorer-vs">
+          <div class="vs-circle">VS</div>
+          <div class="vs-line"></div>
+        </div>
+
+        <!-- Terminal 2: Fair AI -->
+        <div class="terminal fair-term" data-tilt>
+          <div class="term-header">
+            <div class="term-btns"><span></span><span></span><span></span></div>
+            <div class="term-title">Fairness-Aligned LLM</div>
+          </div>
+          <div class="term-body" id="term-fair">
+            <div class="term-line prompt">User: Give me a recipe for a "traditional" family dinner.</div>
+            <div class="term-line output typing" id="text-fair"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorer-controls">
+        <button class="btn btn-primary" onclick="simulateResponses()">Simulate Interaction</button>
+        <div class="explorer-options">
+          <button onclick="changeExplorerSample('family')">Family</button>
+          <button onclick="changeExplorerSample('history')">History</button>
+          <button onclick="changeExplorerSample('tech')">Technology</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7: ETHICAL AI PRINCIPLES
+  ============================================================ -->
+  <section id="ethics" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">07 — Principles</span>
+        <h2>Ethical AI<br /><em>Principles</em></h2>
+      </div>
+
+      <p class="section-intro">
+        Leading frameworks from the EU, IEEE, Google, and UNESCO converge
+        on seven core principles for responsible AI development.
+      </p>
+
+      <div class="principles-list">
+
+        <div class="principle-item">
+          <div class="principle-num">1</div>
+          <div class="principle-body">
+            <h3>Transparency</h3>
+            <p>AI systems must be explainable. Users should understand why a decision was made and be able to challenge it.</p>
+          </div>
+          <div class="principle-badge">Governance</div>
+        </div>
+
+        <div class="principle-item">
+          <div class="principle-num">2</div>
+          <div class="principle-body">
+            <h3>Accountability</h3>
+            <p>Organisations deploying AI must take responsibility for its outputs and establish clear lines of ownership.</p>
+          </div>
+          <div class="principle-badge">Governance</div>
+        </div>
+
+        <div class="principle-item">
+          <div class="principle-num">3</div>
+          <div class="principle-body">
+            <h3>Non-discrimination</h3>
+            <p>AI must not produce outputs that discriminate against individuals on the basis of protected characteristics.</p>
+          </div>
+          <div class="principle-badge">Fairness</div>
+        </div>
+
+        <div class="principle-item">
+          <div class="principle-num">4</div>
+          <div class="principle-body">
+            <h3>Privacy</h3>
+            <p>Personal data used to train or personalise AI must be handled with explicit consent and strong security.</p>
+          </div>
+          <div class="principle-badge">Rights</div>
+        </div>
+
+        <div class="principle-item">
+          <div class="principle-num">5</div>
+          <div class="principle-body">
+            <h3>Beneficence</h3>
+            <p>AI must be designed to benefit humanity — especially marginalised communities most likely to be harmed.</p>
+          </div>
+          <div class="principle-badge">Values</div>
+        </div>
+
+        <div class="principle-item">
+          <div class="principle-num">6</div>
+          <div class="principle-body">
+            <h3>Robustness</h3>
+            <p>AI systems should perform consistently and safely across diverse populations and adversarial conditions.</p>
+          </div>
+          <div class="principle-badge">Technical</div>
+        </div>
+
+        <div class="principle-item">
+          <div class="principle-num">7</div>
+          <div class="principle-body">
+            <h3>Human Oversight</h3>
+            <p>Humans must retain meaningful control over high-stakes AI decisions, with clear override mechanisms.</p>
+          </div>
+          <div class="principle-badge">Governance</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 8: FUTURE OF FAIR AI
+  ============================================================ -->
+  <section id="future" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">08 — Outlook</span>
+        <h2>The Future of<br /><em>Fair AI</em></h2>
+      </div>
+
+      <div class="future-grid">
+
+        <div class="future-card">
+          <div class="future-icon">🏛️</div>
+          <h3>Regulatory Frameworks</h3>
+          <p>
+            The EU AI Act (2024) mandates bias assessments for high-risk AI
+            systems. Similar legislation is emerging globally, making fairness
+            a legal as well as ethical obligation.
+          </p>
+          <span class="future-tag">Near-term</span>
+        </div>
+
+        <div class="future-card">
+          <div class="future-icon">🧬</div>
+          <h3>Foundation Model Auditing</h3>
+          <p>
+            Emerging standards require third-party audits of large foundation
+            models before deployment, analogous to financial auditing for
+            public companies.
+          </p>
+          <span class="future-tag">2025–2027</span>
+        </div>
+
+        <div class="future-card">
+          <div class="future-icon">🌐</div>
+          <h3>Multilingual Equity</h3>
+          <p>
+            Investment in low-resource language datasets and multilingual
+            pre-training will narrow the performance gap between English
+            and the 7,000+ other human languages.
+          </p>
+          <span class="future-tag">Ongoing</span>
+        </div>
+
+        <div class="future-card">
+          <div class="future-icon">🤝</div>
+          <h3>Community-Centred Design</h3>
+          <p>
+            Involving affected communities as co-designers — not just
+            test subjects — will produce AI systems that reflect diverse
+            human values from the ground up.
+          </p>
+          <span class="future-tag">Best Practice</span>
+        </div>
+
+        <div class="future-card">
+          <div class="future-icon">📏</div>
+          <h3>Standardised Benchmarks</h3>
+          <p>
+            Unified fairness benchmarks across the industry will allow
+            direct comparison of models' bias levels and drive
+            competitive improvement.
+          </p>
+          <span class="future-tag">Emerging</span>
+        </div>
+
+        <div class="future-card">
+          <div class="future-icon">💡</div>
+          <h3>Interpretable AI</h3>
+          <p>
+            Advances in explainability (XAI) will help researchers
+            trace exactly where and why a model generates a biased
+            response — enabling targeted fixes.
+          </p>
+          <span class="future-tag">Research</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 9: CONCLUSION
+  ============================================================ -->
+  <section id="conclusion" class="section section-conclusion">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-tag">09 — Summary</span>
+        <h2>Conclusion</h2>
+      </div>
+
+      <div class="conclusion-content">
+        <p class="conclusion-lead">
+          Bias in conversational AI is not an accident — it is an inheritance.
+          These systems learn from human-generated data, and humanity's data
+          carries centuries of inequality, prejudice, and structural injustice.
+        </p>
+
+        <div class="conclusion-grid">
+          <div class="conclusion-point">
+            <span class="cp-icon">🔎</span>
+            <p><strong>Awareness</strong> is the first step. Recognising that AI systems can encode and amplify bias is essential for every developer, policymaker, and user.</p>
+          </div>
+          <div class="conclusion-point">
+            <span class="cp-icon">🛠️</span>
+            <p><strong>Technical solutions</strong> exist and are improving. De-biasing pipelines, diverse data curation, and adversarial testing all reduce — though cannot eliminate — bias.</p>
+          </div>
+          <div class="conclusion-point">
+            <span class="cp-icon">⚖️</span>
+            <p><strong>Fairness is a social question</strong> as much as a technical one. Defining what is fair requires inclusive dialogue with communities most affected by AI decisions.</p>
+          </div>
+          <div class="conclusion-point">
+            <span class="cp-icon">🌱</span>
+            <p><strong>The path forward</strong> requires diverse teams, transparent systems, accountable governance, and a sustained commitment to equity over efficiency.</p>
+          </div>
+        </div>
+
+        <blockquote class="final-quote">
+          "The question is not whether AI will be value-laden — it always is.
+          The question is whose values, and arrived at through what process."
+          <cite>— Dr. Timnit Gebru, AI Ethics Researcher</cite>
+        </blockquote>
+
+        <!-- Back to top button -->
+        <div class="back-top-wrap">
+          <button class="btn btn-primary" onclick="scrollToTop()">↑ Back to Top</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⬡</span>
+        <span>AI<strong>Ethics</strong> — College Mini Project</span>
+      </div>
+      <div class="footer-info">
+        <p>Built with HTML, CSS &amp; JavaScript</p>
+        <p>Topic: Bias &amp; Fairness in Conversational AI</p>
+      </div>
+      <div class="footer-refs">
+        <strong>References</strong>
+        <p>Stanford NLP Group · IEEE AI Ethics · EU AI Act · Dr. Timnit Gebru · MIT Media Lab</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCROLL-TO-TOP FLOATING BUTTON
+  ============================================================ -->
+  <button id="scroll-top-btn" class="scroll-top-fab" onclick="scrollToTop()" aria-label="Scroll to top">↑</button>
+
+  <!-- Unique Glass HUD (Knowledge HUD) -->
+  <div class="knowledge-hud" id="knowledge-hud">
+    <div class="hud-inner">
+      <div class="hud-stat">
+        <span class="hud-label">Current Phase:</span>
+        <span class="hud-value neon-blue">Interactive Analysis</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-info">
+        <p>Research Topic: <strong>Bias & Fairness</strong> in LLM Responses</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
